@@ -51,7 +51,7 @@ Atualmente estou focada no desenvolvimento Back-end, estudando Java, Banco de Da
 
 ## 🌱 Filosofia
 
-> "A tecnologia é uma ferramenta poderosa para transformar ideias em soluções. E devemos priorizar de alguma forma a cultivação dessas ideias"
+> "A tecnologia é uma ferramenta poderosa para transformar ideias em soluções. E devemos priorizar de alguma forma o cultivo dessas ideias"
 
 ---
 
