@@ -1,0 +1,30 @@
+name: Atualizar imagens do perfil
+
+on:
+  schedule:
+    - cron: '17 9 * * *' # todo dia, 6h17 em Brasília
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['gerador/*.mjs']
+
+permissions:
+  contents: write
+
+jobs:
+  desenhar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node gerador/gerar.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Salvar se algo mudou
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add imagens gerador/dados.json
+          git diff --cached --quiet || (git commit -m "Atualiza as imagens do perfil" && git push)
